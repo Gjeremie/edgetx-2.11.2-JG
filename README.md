@@ -1,6 +1,11 @@
 **Version EdgeTX Queen Anne's Revenge" v2.12.0 (ATTENTION)  Officiel avec mes modif suivantes JG**
 
-- modif vario pour avoir son continu quand sensor positif et haché quand négatif (et modif egalement plage vario pour aller de -100 a 100)
+**BRANCHE acces rapide model menu**
+
+
+- Modif vario pour avoir son continu quand sensor positif et haché quand négatif (et modif egalement plage vario pour aller de -100 a 100)
+
+- Modif pour ajouter une fonction LUA pour acces rapide au menu de choix de modele
   
 
 <br>
