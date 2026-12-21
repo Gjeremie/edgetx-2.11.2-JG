@@ -174,6 +174,7 @@ enum InterpreterState {
 };
 
 extern uint8_t luaState;
+extern int8_t luaSwitchModelRequest; // ajout fonction switch model lua
 extern uint8_t luaScriptsCount;
 extern bool    luaLcdAllowed;
 
