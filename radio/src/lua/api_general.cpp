@@ -1720,6 +1720,48 @@ static int luaKillEvents(lua_State * L)
 #undef IS_STANDALONE
 }
 
+int8_t luaSwitchModelRequest = -1; // ajout fonction lua switch model
+
+static bool modelNameEquals(const char * header, const char * wanted)
+{
+  // le nom fait LEN_MODEL_NAME caractères, complété par des '\0' ou des espaces
+  uint8_t hl = LEN_MODEL_NAME;
+  while (hl > 0 && (header[hl - 1] == '\0' || header[hl - 1] == ' ')) hl--;
+  uint8_t wl = strlen(wanted);
+  while (wl > 0 && wanted[wl - 1] == ' ') wl--;
+  return wl > 0 && hl == wl && strncmp(header, wanted, hl) == 0;
+}
+
+/*luadoc
+@function switchModel(name)
+
+Switches to the model named `name` (exact name as shown in the model list),
+without opening the model selection screen, then shows telemetry screen 1 of
+the new model. The switch happens as soon as the running script returns.
+
+@param name (string) exact model name
+
+@retval true the model exists (switch requested, or already the current model)
+@retval false no model with this name
+
+@status current Introduced in 2.12.0-JG
+
+*/
+static int luaSwitchModel(lua_State * L)
+{
+  const char * wanted = luaL_checkstring(L, 1);
+  for (int i = 0; i < MAX_MODELS; i++) {
+    if (modelNameEquals(modelHeaders[i].name, wanted)) {
+      if (i != g_eeGeneral.currModel)
+        luaSwitchModelRequest = i;
+      lua_pushboolean(L, true);
+      return 1;
+    }
+  }
+  lua_pushboolean(L, false);
+  return 1;
+}
+
 #if LCD_DEPTH > 1 && !defined(COLORLCD)
 /*luadoc
 @function GREY()
