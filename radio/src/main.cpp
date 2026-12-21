@@ -423,6 +423,16 @@ bool handleGui(event_t event)
     luaPushEvent(event);
   }
   refreshNeeded = luaTask(true);
+
+  if (luaSwitchModelRequest >= 0) { // pour fonction lua switch model
+    uint8_t idx = luaSwitchModelRequest;
+    luaSwitchModelRequest = -1;
+    if (g_eeGeneral.disableRssiPoweroffAlarm || confirmModelChange()) {
+      selectModel(idx);
+      showTelemScreen(1);   // écran de télémétrie n°1 du nouveau modèle
+    }
+    return true;
+  }
   if (isTelemView)
     menuHandlers[menuLevel](event);
   else if (scriptInternalData[0].reference != SCRIPT_STANDALONE)
